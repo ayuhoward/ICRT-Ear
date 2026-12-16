@@ -299,6 +299,7 @@ function EpisodePlayer({
   const [lookupError, setLookupError] = useState('');
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const activeSentenceRef = useRef<HTMLDivElement | null>(null);
   const lookupRequestRef = useRef(0);
 
   useEffect(() => {
@@ -343,6 +344,19 @@ function EpisodePlayer({
     }, 800);
     return () => clearTimeout(saveTimer);
   }, [currentTime, summary.id, summary.duration_sec]);
+
+  const activeSentenceId = detail?.sentences.find(
+    (sentence) => currentTime >= sentence.start && currentTime <= sentence.end
+  )?.id;
+
+  useEffect(() => {
+    if (subTab === 'transcript' && activeSentenceId !== undefined) {
+      activeSentenceRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }
+  }, [activeSentenceId, subTab]);
 
   const handleWordClick = async (rawWord: string, sourceSentence: string) => {
     const clean = rawWord.replace(/[^a-zA-Z'-]/g, '').toLowerCase();
@@ -470,6 +484,7 @@ function EpisodePlayer({
               return (
                 <div
                   key={s.id}
+                  ref={activeSentenceId === s.id ? activeSentenceRef : undefined}
                   className={`rounded-2xl p-4 transition ${
                     activeSentence
                       ? 'bg-blue-50 ring-2 ring-blue-300'
@@ -635,7 +650,7 @@ function EpisodePlayer({
                   onChange={(e) => setPlaybackRate(Number(e.target.value))}
                   className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-600"
                 >
-                  {[0.75, 1, 1.25, 1.5, 2].map((rate) => (
+                  {[0.5, 0.75, 1, 1.25, 1.5, 2].map((rate) => (
                     <option key={rate} value={rate}>
                       {rate}x
                     </option>
