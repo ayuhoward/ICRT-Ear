@@ -7,9 +7,12 @@
     "duration_sec": 12,
     "audio_url": "",
     "summary_zh": "科學家在南美洲雨林發現一種在黑暗中會發光的新種青蛙。",
-    "topics": ["動物", "科學"],
+    "topics": [
+      "動物",
+      "科學"
+    ],
     "difficulty_raw": 6.4,
-    "difficulty_level": "medium"
+    "difficulty_level": "hard"
   },
   {
     "id": "bites-20261216",
@@ -19,8 +22,71 @@
     "duration_sec": 15,
     "audio_url": "",
     "summary_zh": "歐洲開始試營運太陽能發電列車，預計每年可減少大量碳排放。",
-    "topics": ["科技", "交通旅遊"],
+    "topics": [
+      "科技",
+      "交通旅遊"
+    ],
     "difficulty_raw": 8.1,
     "difficulty_level": "hard"
+  },
+  {
+    "id": "kids-20261214",
+    "show": "kids",
+    "date": "2026-12-14",
+    "title": "Goodbye, Horse Carriages",
+    "duration_sec": 336,
+    "audio_url": "https://anchor.fm/s/fbf5f338/podcast/play/131361798/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-14%2F25634b1b-7bd4-c05a-6d27-15c886cf95b9.mp3",
+    "summary_zh": "紐約中央公園因安全考量將停止馬車行駛，以保護馬匹與遊客安全。",
+    "topics": [
+      "動物",
+      "交通旅遊"
+    ],
+    "difficulty_raw": 2.45,
+    "difficulty_level": "medium"
+  },
+  {
+    "id": "bites-20261214",
+    "show": "bites",
+    "date": "2026-12-14",
+    "title": "Rhino SKorea & Lego Octopus",
+    "duration_sec": 485,
+    "audio_url": "https://anchor.fm/s/fb3f6028/podcast/play/131361748/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-14%2Fa14ad6ff-a472-7d3a-2987-ac4214c77769.mp3",
+    "summary_zh": "台灣白犀牛阿里隆飛往南韓國寶級樂園交朋友，英國海灘則發現了珍貴的樂高小章魚。",
+    "topics": [
+      "動物",
+      "環境天氣"
+    ],
+    "difficulty_raw": 3.83,
+    "difficulty_level": "easy"
+  },
+  {
+    "id": "kids-20261213",
+    "show": "kids",
+    "date": "2026-12-13",
+    "title": "Kaohsiung’s “Forest Grandma” Fights for Forest",
+    "duration_sec": 341,
+    "audio_url": "https://anchor.fm/s/fbf5f338/podcast/play/131152808/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-11%2F1989b6bb-c037-a552-ad79-a133afc6b033.mp3",
+    "summary_zh": "83歲的森林阿嬤挺身而出，努力保護高雄的一片美麗森林不被砍伐。",
+    "topics": [
+      "環境天氣",
+      "人物"
+    ],
+    "difficulty_raw": 2.44,
+    "difficulty_level": "easy"
+  },
+  {
+    "id": "bites-20261213",
+    "show": "bites",
+    "date": "2026-12-13",
+    "title": "Crab Protection & Right Livelihood",
+    "duration_sec": 533,
+    "audio_url": "https://anchor.fm/s/fb3f6028/podcast/play/131152867/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-11%2F4bd5ac2a-1de1-2245-9beb-31e9365cd6e0.mp3",
+    "summary_zh": "台灣小琉球護蟹行動獲國際肯定，同時「正確生活方式獎」表彰了全球傑出女性與團體。",
+    "topics": [
+      "動物",
+      "國際"
+    ],
+    "difficulty_raw": 7.56,
+    "difficulty_level": "medium"
   }
 ]
