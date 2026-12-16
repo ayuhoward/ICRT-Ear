@@ -22,6 +22,89 @@ const DIFFICULTY_LABEL = {
   hard: { text: '較難', cls: 'bg-rose-100 text-rose-700' },
 };
 
+interface DictionaryData {
+  phonetic: string;
+  pos: string;
+  example: string;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+async function fetchDictionaryData(word: string): Promise<DictionaryData> {
+  const response = await fetch(
+    `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`
+  );
+  if (response.status === 404) {
+    return { phonetic: '', pos: '', example: '' };
+  }
+  if (!response.ok) {
+    throw new Error('Dictionary lookup failed');
+  }
+
+  const data: unknown = await response.json();
+  if (!Array.isArray(data)) {
+    return { phonetic: '', pos: '', example: '' };
+  }
+
+  let phonetic = '';
+  let pos = '';
+  let example = '';
+  for (const entry of data) {
+    if (!isRecord(entry)) continue;
+    if (!phonetic && typeof entry.phonetic === 'string') {
+      phonetic = entry.phonetic;
+    }
+    if (!phonetic && Array.isArray(entry.phonetics)) {
+      const pronunciation = entry.phonetics.find(
+        (item): item is { text: string } =>
+          isRecord(item) && typeof item.text === 'string' && item.text.length > 0
+      );
+      if (pronunciation) phonetic = pronunciation.text;
+    }
+
+    if (!Array.isArray(entry.meanings)) continue;
+    for (const meaning of entry.meanings) {
+      if (!isRecord(meaning)) continue;
+      if (!pos && typeof meaning.partOfSpeech === 'string') {
+        pos = meaning.partOfSpeech;
+      }
+      if (!Array.isArray(meaning.definitions)) continue;
+      for (const definition of meaning.definitions) {
+        if (!isRecord(definition)) continue;
+        if (!example && typeof definition.example === 'string') {
+          example = definition.example;
+        }
+      }
+    }
+  }
+
+  return { phonetic, pos, example };
+}
+
+async function fetchChineseTranslation(word: string): Promise<string> {
+  const params = new URLSearchParams({ q: word, langpair: 'en|zh-TW' });
+  const response = await fetch(
+    `https://api.mymemory.translated.net/get?${params.toString()}`
+  );
+  if (!response.ok) {
+    throw new Error('Translation lookup failed');
+  }
+
+  const data: unknown = await response.json();
+  if (
+    !isRecord(data) ||
+    (data.responseStatus !== undefined && String(data.responseStatus) !== '200') ||
+    !isRecord(data.responseData) ||
+    typeof data.responseData.translatedText !== 'string' ||
+    !data.responseData.translatedText.trim()
+  ) {
+    throw new Error('Translation was not available');
+  }
+  return data.responseData.translatedText;
+}
+
 export default function App() {
   const [tab, setTab] = useState<'home' | 'vocab' | 'cards'>('home');
   const [showFilter, setShowFilter] = useState<'all' | ShowType>('all');
@@ -211,8 +294,11 @@ function EpisodePlayer({
   const [currentTime, setCurrentTime] = useState(0);
   const [showZh, setShowZh] = useState(true);
   const [lookupWord, setLookupWord] = useState<VocabItem | null>(null);
+  const [lookupLoading, setLookupLoading] = useState(false);
+  const [lookupError, setLookupError] = useState('');
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const lookupRequestRef = useRef(0);
 
   useEffect(() => {
     db.playback_progress.get(summary.id).then((rec) => {
@@ -251,18 +337,60 @@ function EpisodePlayer({
     return () => clearTimeout(saveTimer);
   }, [currentTime, summary.id, summary.duration_sec]);
 
-  const handleWordClick = (rawWord: string) => {
+  const handleWordClick = async (rawWord: string, sourceSentence: string) => {
     const clean = rawWord.replace(/[^a-zA-Z'-]/g, '').toLowerCase();
+    if (!clean) return;
+
+    const requestId = ++lookupRequestRef.current;
     const matched = detail?.vocab.find((v) => v.word.toLowerCase() === clean);
-    setLookupWord(
-      matched || {
-        word: clean,
-        phonetic: '',
-        pos: '',
-        zh: '（點擊喇叭可聽發音，可先加入生字本）',
-        example: '',
-      }
-    );
+    setLookupError('');
+    if (matched) {
+      setLookupLoading(false);
+      setLookupWord(matched);
+      return;
+    }
+
+    setLookupLoading(true);
+    setLookupWord({
+      word: clean,
+      phonetic: '',
+      pos: '',
+      zh: '',
+      example: sourceSentence,
+    });
+
+    const [dictionaryResult, translationResult] = await Promise.allSettled([
+      fetchDictionaryData(clean),
+      fetchChineseTranslation(clean),
+    ]);
+    if (requestId !== lookupRequestRef.current) return;
+
+    const dictionary =
+      dictionaryResult.status === 'fulfilled'
+        ? dictionaryResult.value
+        : { phonetic: '', pos: '', example: '' };
+    const zh =
+      translationResult.status === 'fulfilled' ? translationResult.value : '';
+    const errors: string[] = [];
+    if (dictionaryResult.status === 'rejected') errors.push('字典資料暫時無法取得');
+    if (translationResult.status === 'rejected') errors.push('中文翻譯暫時無法取得');
+
+    setLookupWord({
+      word: clean,
+      phonetic: dictionary.phonetic,
+      pos: dictionary.pos,
+      zh,
+      example: dictionary.example || sourceSentence,
+    });
+    setLookupError(errors.join('；'));
+    setLookupLoading(false);
+  };
+
+  const closeLookup = () => {
+    lookupRequestRef.current += 1;
+    setLookupWord(null);
+    setLookupLoading(false);
+    setLookupError('');
   };
 
   const speakWord = (text: string) => {
@@ -347,7 +475,7 @@ function EpisodePlayer({
                       return (
                         <span
                           key={idx}
-                          onClick={() => handleWordClick(wd.w)}
+                          onClick={() => handleWordClick(wd.w, s.text)}
                           className={`mr-1.5 inline-block cursor-pointer rounded px-0.5 transition ${
                             activeWord
                               ? 'bg-yellow-300 font-bold text-slate-900'
@@ -409,7 +537,7 @@ function EpisodePlayer({
       {lookupWord && (
         <div
           className="fixed inset-0 z-30 flex items-end bg-black/40 p-4"
-          onClick={() => setLookupWord(null)}
+          onClick={closeLookup}
         >
           <div
             className="mx-auto w-full max-w-xl rounded-2xl bg-white p-5 shadow-xl"
@@ -418,9 +546,9 @@ function EpisodePlayer({
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-xl font-bold text-slate-900">{lookupWord.word}</h3>
-                {lookupWord.phonetic && (
+                {(lookupWord.pos || lookupWord.phonetic) && (
                   <p className="text-xs text-slate-500">
-                    {lookupWord.pos} {lookupWord.phonetic}
+                    {[lookupWord.pos, lookupWord.phonetic].filter(Boolean).join(' ')}
                   </p>
                 )}
               </div>
@@ -431,7 +559,16 @@ function EpisodePlayer({
                 <Volume2 size={20} />
               </button>
             </div>
-            <p className="mt-3 text-sm text-slate-700">{lookupWord.zh}</p>
+            <p className="mt-3 text-sm text-slate-700">
+              {lookupLoading
+                ? '正在查詢單字資料…'
+                : lookupWord.zh || '目前沒有可顯示的中文意思。'}
+            </p>
+            {lookupError && (
+              <p role="alert" className="mt-2 text-xs text-rose-600">
+                {lookupError}，請稍後再試。
+              </p>
+            )}
             {lookupWord.example && (
               <p className="mt-2 rounded-lg bg-slate-50 p-2.5 text-xs italic text-slate-500">
                 {lookupWord.example}
@@ -439,7 +576,8 @@ function EpisodePlayer({
             )}
             <button
               onClick={() => saveToBook(lookupWord)}
-              className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white"
+              disabled={lookupLoading || !lookupWord.zh}
+              className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Plus size={16} /> 加入生字本
             </button>

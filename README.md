@@ -9,6 +9,8 @@ npm install
 npm run dev
 ```
 
+逐句字稿中點選非精選單字時，會使用免 API Key 的 Free Dictionary API 查詢詞性、音標與例句，並使用 MyMemory 翻譯 API 查詢繁體中文意思。若字典沒有例句，會以該單字所在的新聞原句代替；查詢需要網路連線。
+
 ## 推送到 GitHub 並自動部署
 
 ```bash
