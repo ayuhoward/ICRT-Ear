@@ -292,6 +292,7 @@ function EpisodePlayer({
   const [subTab, setSubTab] = useState<'transcript' | 'quiz'>('transcript');
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
+  const [playbackRate, setPlaybackRate] = useState(1);
   const [showZh, setShowZh] = useState(true);
   const [lookupWord, setLookupWord] = useState<VocabItem | null>(null);
   const [lookupLoading, setLookupLoading] = useState(false);
@@ -307,6 +308,12 @@ function EpisodePlayer({
   }, [summary.id]);
 
   useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.playbackRate = playbackRate;
+    }
+  }, [playbackRate]);
+
+  useEffect(() => {
     if (!playing) return;
     if (summary.audio_url && audioRef.current) {
       audioRef.current.play();
@@ -314,7 +321,7 @@ function EpisodePlayer({
     }
     const timer = setInterval(() => {
       setCurrentTime((t) => {
-        const next = t + 0.1;
+        const next = t + 0.1 * playbackRate;
         if (next >= summary.duration_sec) {
           setPlaying(false);
           return 0;
@@ -323,7 +330,7 @@ function EpisodePlayer({
       });
     }, 100);
     return () => clearInterval(timer);
-  }, [playing, summary.audio_url, summary.duration_sec]);
+  }, [playing, playbackRate, summary.audio_url, summary.duration_sec]);
 
   useEffect(() => {
     const saveTimer = setTimeout(() => {
@@ -618,8 +625,23 @@ function EpisodePlayer({
               }}
               className="w-full accent-blue-600"
             />
-            <div className="flex justify-between text-[11px] text-slate-400">
+            <div className="flex items-center justify-between text-[11px] text-slate-400">
               <span>{currentTime.toFixed(1)}s</span>
+              <label className="flex items-center gap-1">
+                <span>語速</span>
+                <select
+                  aria-label="播放語速"
+                  value={playbackRate}
+                  onChange={(e) => setPlaybackRate(Number(e.target.value))}
+                  className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-600"
+                >
+                  {[0.75, 1, 1.25, 1.5, 2].map((rate) => (
+                    <option key={rate} value={rate}>
+                      {rate}x
+                    </option>
+                  ))}
+                </select>
+              </label>
               <span>{summary.duration_sec}s</span>
             </div>
           </div>
