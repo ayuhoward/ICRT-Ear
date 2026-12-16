@@ -1,0 +1,76 @@
+{
+  "id": "kids-20261216",
+  "show": "kids",
+  "sentences": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 4.2,
+      "text": "Scientists have found a tiny glowing frog in the rainforest.",
+      "zh": "科學家在雨林中發現了一隻會發光的小青蛙。",
+      "words": [
+        { "w": "Scientists", "s": 0.0, "e": 0.7 },
+        { "w": "have", "s": 0.7, "e": 1.0 },
+        { "w": "found", "s": 1.0, "e": 1.4 },
+        { "w": "a", "s": 1.4, "e": 1.6 },
+        { "w": "tiny", "s": 1.6, "e": 2.1 },
+        { "w": "glowing", "s": 2.1, "e": 2.7 },
+        { "w": "frog", "s": 2.7, "e": 3.1 },
+        { "w": "in", "s": 3.1, "e": 3.3 },
+        { "w": "the", "s": 3.3, "e": 3.5 },
+        { "w": "rainforest.", "s": 3.5, "e": 4.2 }
+      ]
+    },
+    {
+      "id": 1,
+      "start": 4.5,
+      "end": 8.8,
+      "text": "Its skin shines bright green under moonlight to talk to other frogs.",
+      "zh": "牠的皮膚在月光下會發出亮綠色光芒，用來和其他青蛙溝通。",
+      "words": [
+        { "w": "Its", "s": 4.5, "e": 4.8 },
+        { "w": "skin", "s": 4.8, "e": 5.2 },
+        { "w": "shines", "s": 5.2, "e": 5.7 },
+        { "w": "bright", "s": 5.7, "e": 6.1 },
+        { "w": "green", "s": 6.1, "e": 6.5 },
+        { "w": "under", "s": 6.5, "e": 6.9 },
+        { "w": "moonlight", "s": 6.9, "e": 7.5 },
+        { "w": "to", "s": 7.5, "e": 7.7 },
+        { "w": "talk", "s": 7.7, "e": 8.0 },
+        { "w": "to", "s": 8.0, "e": 8.2 },
+        { "w": "other", "s": 8.2, "e": 8.5 },
+        { "w": "frogs.", "s": 8.5, "e": 8.8 }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "word": "glowing",
+      "phonetic": "/ˈɡloʊ.ɪŋ/",
+      "pos": "adj.",
+      "zh": "發光的",
+      "example": "The glowing frog lives in the rainforest."
+    },
+    {
+      "word": "rainforest",
+      "phonetic": "/ˈreɪn.fɔːr.ɪst/",
+      "pos": "n.",
+      "zh": "熱帶雨林",
+      "example": "Many rare animals live in the rainforest."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Where did scientists find the new frog?",
+      "options": ["In a desert", "In a rainforest", "In the ocean"],
+      "answer_index": 1,
+      "explanation_zh": "新聞提到科學家是在雨林（rainforest）中發現這隻青蛙。"
+    },
+    {
+      "question": "What color does the frog shine under moonlight?",
+      "options": ["Bright green", "Dark red", "Deep blue"],
+      "answer_index": 0,
+      "explanation_zh": "牠的皮膚在月光下會發出亮綠色（bright green）的光芒。"
+    }
+  ]
+}

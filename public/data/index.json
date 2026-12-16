@@ -1,0 +1,26 @@
+[
+  {
+    "id": "kids-20261216",
+    "show": "kids",
+    "date": "2026-12-16",
+    "title": "Scientists Discover New Glowing Frog",
+    "duration_sec": 12,
+    "audio_url": "",
+    "summary_zh": "科學家在南美洲雨林發現一種在黑暗中會發光的新種青蛙。",
+    "topics": ["動物", "科學"],
+    "difficulty_raw": 6.4,
+    "difficulty_level": "medium"
+  },
+  {
+    "id": "bites-20261216",
+    "show": "bites",
+    "date": "2026-12-16",
+    "title": "Solar Powered Trains Start Running in Europe",
+    "duration_sec": 15,
+    "audio_url": "",
+    "summary_zh": "歐洲開始試營運太陽能發電列車，預計每年可減少大量碳排放。",
+    "topics": ["科技", "交通旅遊"],
+    "difficulty_raw": 8.1,
+    "difficulty_level": "hard"
+  }
+]
