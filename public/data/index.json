@@ -1,5 +1,35 @@
 [
   {
+    "id": "kids-20261217",
+    "show": "kids",
+    "date": "2026-12-17",
+    "title": "Seeing Creatures on a Train",
+    "duration_sec": 334,
+    "audio_url": "https://anchor.fm/s/fbf5f338/podcast/play/131593419/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-17%2F483a2e13-6cb2-5b65-82d6-5aefe9e95ed4.mp3",
+    "summary_zh": "寶可夢紅極三十年，台灣近期更推出主題彩繪列車，吸引大小朋友同樂。",
+    "topics": [
+      "藝術娛樂",
+      "交通旅遊"
+    ],
+    "difficulty_raw": 2.08,
+    "difficulty_level": "easy"
+  },
+  {
+    "id": "bites-20261217",
+    "show": "bites",
+    "date": "2026-12-17",
+    "title": "Monkey Warning & Chimp Art",
+    "duration_sec": 481,
+    "audio_url": "https://anchor.fm/s/fb3f6028/podcast/play/131593364/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-17%2F0ee39bfc-c919-f45c-5374-de5a4f822e50.mp3",
+    "summary_zh": "台灣警告遊客勿餵食台灣獼猴；波蘭博物館展出由黑猩猩繪製的畫作，引發熱烈討論。",
+    "topics": [
+      "動物",
+      "藝術娛樂"
+    ],
+    "difficulty_raw": 5.21,
+    "difficulty_level": "medium"
+  },
+  {
     "id": "kids-20261216",
     "show": "kids",
     "date": "2026-12-16",
@@ -28,6 +58,36 @@
     ],
     "difficulty_raw": 8.1,
     "difficulty_level": "hard"
+  },
+  {
+    "id": "kids-20261215",
+    "show": "kids",
+    "date": "2026-12-15",
+    "title": "A Second Is Going and an Hour is Coming",
+    "duration_sec": 344,
+    "audio_url": "https://anchor.fm/s/fbf5f338/podcast/play/131423301/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-15%2Fb9b50730-c7f6-7c90-6b9a-71b8791df8eb.mp3",
+    "summary_zh": "科學家介紹閏秒的運作與未來可能改用閏小時的計劃，帶領大家認識時間的奧祕。",
+    "topics": [
+      "科學",
+      "科技"
+    ],
+    "difficulty_raw": 3.52,
+    "difficulty_level": "medium"
+  },
+  {
+    "id": "bites-20261215",
+    "show": "bites",
+    "date": "2026-12-15",
+    "title": "BTS Kaohsiung & Board Game Social",
+    "duration_sec": 485,
+    "audio_url": "https://anchor.fm/s/fb3f6028/podcast/play/131423239/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-15%2Fa0422639-f246-3dc3-0c12-5fe3a9a2cc20.mp3",
+    "summary_zh": "南韓天團 BTS 吸引近 30 万人湧入高雄開唱，美國則有成年人透過桌遊俱樂部結交新朋友。",
+    "topics": [
+      "藝術娛樂",
+      "交通旅遊"
+    ],
+    "difficulty_raw": 5.18,
+    "difficulty_level": "easy"
   },
   {
     "id": "kids-20261214",
